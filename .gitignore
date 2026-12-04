@@ -1,0 +1,33 @@
+# secrets — keep tracked examples
+.env
+.env.*
+!.env.example
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# process and logs
+*.pid
+*.log
+logs/
+
+# model weights and generated audio
+models/
+outputs/
+
+# local runtime data (memory, eval corpora, observatory sessions)
+data/
+
+# ASR scratch
+services/asr-sensevoice/cache/
+services/asr-sensevoice/testdata/
+
+# Observatory frontend build lives outside this repo
+pipecat-observatory/web/dist

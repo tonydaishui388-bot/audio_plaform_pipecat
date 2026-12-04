@@ -1,0 +1,86 @@
+version: 1
+
+categories:
+  audio_in:
+    label: "上行音频"
+    color: "#38BDF8"       # 亮青蓝
+    shape: "ribbon"
+    default_visible: true
+    aggregate_window_ms: 70
+
+  vad_turn:
+    label: "VAD / 轮次"
+    color: "#A78BFA"       # 紫罗兰
+    shape: "diamond"
+    default_visible: true
+    aggregate_window_ms: 0
+
+  stt:
+    label: "语音转写"
+    color: "#34D399"       # 翡翠绿
+    shape: "pill"
+    default_visible: true
+    aggregate_window_ms: 0
+
+  llm:
+    label: "LLM 文本"
+    color: "#FBBF24"       # 琥珀金
+    shape: "comet"
+    default_visible: true
+    aggregate_window_ms: 0
+
+  tts:
+    label: "TTS 语音/字幕"
+    color: "#FB923C"       # 珊瑚橙
+    shape: "beam"
+    default_visible: true
+    aggregate_window_ms: 70  # 仅对含 AudioRawFrame 的子类生效
+
+  control:
+    label: "系统/打断/错误"
+    color: "#F43F5E"       # 猩红
+    shape: "shockwave"
+    default_visible: true
+    aggregate_window_ms: 0
+
+  metrics:
+    label: "指标与心跳"
+    color: "#94A3B8"       # 雾灰蓝
+    shape: "dot"
+    default_visible: false  # 默认静默降噪，可一键打开
+    aggregate_window_ms: 0
+
+  custom:
+    label: "自定义/未分类帧"
+    color: "#2DD4BF"       # 蓝绿（确保未来新增帧立即可见）
+    shape: "hex"
+    default_visible: true
+    aggregate_window_ms: 0
+
+# 匹配优先级：自上而下，先精确类名，再 MRO 父类名
+rules:
+  - match_exact: ["InterruptionFrame", "CancelFrame", "ErrorFrame", "StartFrame", "EndFrame", "StopFrame", "BotInterruptionFrame"]
+    category: "control"
+  - match_exact: ["MetricsFrame", "HeartbeatFrame", "BotSpeakingFrame", "UserSpeakingFrame"]
+    category: "metrics"
+  - match_exact: ["VADUserStartedSpeakingFrame", "VADUserStoppedSpeakingFrame", "UserStartedSpeakingFrame", "UserStoppedSpeakingFrame", "UserIdleTimeoutUpdateFrame"]
+    category: "vad_turn"
+  - match_exact: ["InterimTranscriptionFrame", "TranscriptionFrame"]
+    category: "stt"
+  - match_exact: ["TTSStartedFrame", "TTSStoppedFrame", "TTSTextFrame", "TTSAudioRawFrame", "OutputAudioRawFrame"]
+    category: "tts"
+  - match_exact: ["InputAudioRawFrame", "UserAudioRawFrame"]
+    category: "audio_in"
+  - match_exact: ["LLMContextFrame", "LLMFullResponseStartFrame", "LLMFullResponseEndFrame", "LLMTextFrame", "AggregatedTextFrame", "OpenAILLMContextFrame", "FunctionCallInProgressFrame", "FunctionCallResultFrame"]
+    category: "llm"
+  # MRO 继承兜底规则（未来任意自定义子类自动命中）
+  - match_mro: ["SystemFrame"]
+    category: "control"
+  - match_mro: ["OutputAudioRawFrame"]
+    category: "tts"
+  - match_mro: ["InputAudioRawFrame"]
+    category: "audio_in"
+  - match_mro: ["TextFrame"]
+    category: "llm"
+  - match_mro: ["ControlFrame"]
+    category: "control"

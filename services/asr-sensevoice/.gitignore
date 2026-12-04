@@ -1,0 +1,10 @@
+.env
+.env.*
+models/
+cache/
+logs/
+testdata/
+__pycache__/
+*.py[cod]
+*.pid
+.venv/

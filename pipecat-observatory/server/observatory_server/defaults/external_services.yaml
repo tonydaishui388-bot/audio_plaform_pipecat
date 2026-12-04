@@ -1,0 +1,17 @@
+# 本机语音链路上的外部依赖。config/external_services.yaml 存在时覆盖本文件。
+services:
+  - id: asr-sensevoice
+    label: ASR SenseVoice
+    protocol: ws
+    address: 127.0.0.1:8101
+    health_url: http://127.0.0.1:8101/health
+  - id: llm-agent
+    label: LLM Agent
+    protocol: http
+    address: 127.0.0.1:8103
+    health_url: http://127.0.0.1:8103/health
+  - id: tts-omni
+    label: TTS Omni
+    protocol: http
+    address: 127.0.0.1:8091
+    health_url: http://127.0.0.1:8091/health

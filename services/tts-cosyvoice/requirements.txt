@@ -1,0 +1,14 @@
+# Python 3.12. Torch 2.9.1+cu128、torchaudio、transformers、onnxruntime、librosa
+# 从本机已有的 CUDA 环境硬链接进 .venv，避免在剩余约 17GB 的磁盘上再装一套 CUDA wheel。
+# 不要从 PyPI 安装 CPU 版 torch。
+hyperpyyaml==1.2.2
+omegaconf==2.3.0
+inflect==7.3.1
+openai-whisper==20231117
+conformer==0.3.2
+diffusers==0.29.0
+pyarrow==18.1.0
+pyworld==0.3.4
+wetext==0.0.4
+fastapi==0.115.6
+uvicorn==0.30.0

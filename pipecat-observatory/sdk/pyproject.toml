@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipecat-observatory-sdk"
+version = "0.1.0"
+description = "Non-blocking observability client for Pipecat pipelines"
+requires-python = ">=3.11"
+dependencies = [
+    "websockets>=13.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["pipecat_observatory_sdk*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "../../vendor/pipecat/src"]

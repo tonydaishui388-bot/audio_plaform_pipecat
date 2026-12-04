@@ -1,0 +1,6 @@
+[submodule "vendor/pipecat"]
+	path = vendor/pipecat
+	url = https://github.com/pipecat-ai/pipecat.git
+[submodule "services/tts-cosyvoice2/third_party/CosyVoice"]
+	path = services/tts-cosyvoice2/third_party/CosyVoice
+	url = https://github.com/FunAudioLLM/CosyVoice.git
