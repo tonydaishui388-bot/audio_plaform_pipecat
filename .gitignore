@@ -29,5 +29,6 @@ data/
 services/asr-sensevoice/cache/
 services/asr-sensevoice/testdata/
 
-# Observatory frontend build lives outside this repo
+# Observatory frontend dependencies and build output
+node_modules/
 pipecat-observatory/web/dist

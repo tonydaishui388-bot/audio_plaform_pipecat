@@ -1,0 +1,48 @@
+:root {
+  --bg-canvas: #070a10;
+  --bg-grid: rgba(148, 163, 184, 0.06);
+  --surface-1: #0e1420;
+  --surface-2: #141c2b;
+  --surface-3: #1b263b;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-active: rgba(56, 189, 248, 0.45);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --status-ok: #22c55e;
+  --status-warn: #f59e0b;
+  --status-danger: #ef4444;
+  --status-idle: #475569;
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  --cat-audio-in: #38bdf8;
+  --cat-vad-turn: #a78bfa;
+  --cat-stt: #34d399;
+  --cat-llm: #fbbf24;
+  --cat-tts: #fb923c;
+  --cat-control: #f43f5e;
+  --cat-metrics: #94a3b8;
+  --cat-custom: #2dd4bf;
+  --lane-playback: #f5c16c;
+  --group-fill: rgba(20, 28, 43, 0.72);
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --track-down: rgba(226, 232, 240, 0.78);
+  --track-up: rgba(203, 213, 225, 0.58);
+  --ok-soft: rgba(34, 197, 94, 0.16);
+
+  --radius-panel: 12px;
+  --radius-card: 10px;
+  --radius-pill: 999px;
+  --hud-h: 56px;
+  --replay-h: 38px;
+  --card-w: 216px;
+  --card-min-h: 118px;
+  --ease: 150ms ease;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+}
